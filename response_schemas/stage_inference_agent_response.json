@@ -1,0 +1,50 @@
+{
+  "agent_name": "Stage Inference Agent",
+  "agent_id": "699f09b9ffb707ebc4442f60",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "StageInferenceResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "inferences": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "vessel_id": { "type": "string" },
+                "vessel_name": { "type": "string" },
+                "current_stage": { "type": "string" },
+                "inferred_stage": { "type": "string" },
+                "confidence_score": { "type": "number" },
+                "reasoning": { "type": "string" },
+                "requires_human_review": { "type": "boolean" },
+                "flagged_reason": { "type": "string" }
+              },
+              "required": ["vessel_id", "vessel_name", "current_stage", "inferred_stage", "confidence_score", "reasoning", "requires_human_review", "flagged_reason"],
+              "additionalProperties": false
+            }
+          },
+          "summary": {
+            "type": "object",
+            "properties": {
+              "total_processed": { "type": "number" },
+              "auto_approved": { "type": "number" },
+              "flagged_for_review": { "type": "number" },
+              "average_confidence": { "type": "number" }
+            },
+            "required": ["total_processed", "auto_approved", "flagged_for_review", "average_confidence"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["inferences", "summary"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "agent_name": "Signal Ingestion Agent",
+  "agent_id": "699f09b90a4cf39744b0deec",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "SignalIngestionResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "signals_parsed": {
+            "type": "number",
+            "description": "Total number of signals parsed"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "vessel_id": { "type": "string" },
+                "vessel_name": { "type": "string" },
+                "event_type": { "type": "string" },
+                "source": { "type": "string" },
+                "timestamp": { "type": "string" },
+                "details": { "type": "string" }
+              },
+              "required": ["vessel_id", "vessel_name", "event_type", "source", "timestamp", "details"],
+              "additionalProperties": false
+            }
+          },
+          "errors": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "required": ["signals_parsed", "events", "errors"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "agent_name": "Status Update Agent",
+  "agent_id": "699f09b980c47eaf055ebd8e",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "StatusUpdateResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "updates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "vessel_id": { "type": "string" },
+                "vessel_name": { "type": "string" },
+                "task_name": { "type": "string" },
+                "previous_status": { "type": "string" },
+                "new_status": { "type": "string" },
+                "target_system": { "type": "string" },
+                "confidence_score": { "type": "number" },
+                "timestamp": { "type": "string" }
+              },
+              "required": ["vessel_id", "vessel_name", "task_name", "previous_status", "new_status", "target_system", "confidence_score", "timestamp"],
+              "additionalProperties": false
+            }
+          },
+          "total_updates": { "type": "number" },
+          "successful": { "type": "number" },
+          "failed": { "type": "number" }
+        },
+        "required": ["updates", "total_updates", "successful", "failed"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

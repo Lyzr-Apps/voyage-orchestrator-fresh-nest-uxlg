@@ -1,0 +1,55 @@
+{
+  "agent_name": "Alert & Escalation Agent",
+  "agent_id": "699f09ee8330198bb4d9233e",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AlertEscalationResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "scan_timestamp": { "type": "string" },
+          "total_vessels_scanned": { "type": "number" },
+          "alerts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "alert_id": { "type": "string" },
+                "severity": { "type": "string" },
+                "vessel_id": { "type": "string" },
+                "vessel_name": { "type": "string" },
+                "task_name": { "type": "string" },
+                "alert_type": { "type": "string" },
+                "description": { "type": "string" },
+                "deadline": { "type": "string" },
+                "time_remaining": { "type": "string" },
+                "value_at_risk": { "type": "string" },
+                "recommended_action": { "type": "string" }
+              },
+              "required": ["alert_id", "severity", "vessel_id", "vessel_name", "task_name", "alert_type", "description", "deadline", "time_remaining", "value_at_risk", "recommended_action"],
+              "additionalProperties": false
+            }
+          },
+          "summary": {
+            "type": "object",
+            "properties": {
+              "critical_count": { "type": "number" },
+              "warning_count": { "type": "number" },
+              "info_count": { "type": "number" },
+              "total_value_at_risk": { "type": "string" }
+            },
+            "required": ["critical_count", "warning_count", "info_count", "total_value_at_risk"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["scan_timestamp", "total_vessels_scanned", "alerts", "summary"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

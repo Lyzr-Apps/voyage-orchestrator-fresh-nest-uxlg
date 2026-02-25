@@ -1,0 +1,67 @@
+{
+  "agents": {
+    "signal_ingestion": {
+      "agent_id": "699f09b90a4cf39744b0deec",
+      "name": "Signal Ingestion Agent",
+      "type": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-4.1"
+    },
+    "stage_inference": {
+      "agent_id": "699f09b9ffb707ebc4442f60",
+      "name": "Stage Inference Agent",
+      "type": "sub-agent",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5"
+    },
+    "status_update": {
+      "agent_id": "699f09b980c47eaf055ebd8e",
+      "name": "Status Update Agent",
+      "type": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-4.1"
+    },
+    "lifecycle_orchestrator": {
+      "agent_id": "699f09d05629bdc046edf1bf",
+      "name": "Lifecycle Orchestrator Manager",
+      "type": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "managed_agents": [
+        "699f09b90a4cf39744b0deec",
+        "699f09b9ffb707ebc4442f60",
+        "699f09b980c47eaf055ebd8e"
+      ]
+    },
+    "alert_escalation": {
+      "agent_id": "699f09ee8330198bb4d9233e",
+      "name": "Alert & Escalation Agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1"
+    },
+    "exception_resolution": {
+      "agent_id": "699f09efc61c0a345682d8a6",
+      "name": "Exception Resolution Agent",
+      "type": "independent",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5"
+    }
+  },
+  "schedules": {
+    "lifecycle_orchestrator_schedule": {
+      "schedule_id": "699f09f8399dfadeac39855c",
+      "agent_id": "699f09d05629bdc046edf1bf",
+      "cron": "*/30 * * * *",
+      "timezone": "UTC",
+      "is_active": false
+    },
+    "alert_escalation_schedule": {
+      "schedule_id": "699f09f9399dfadeac39855d",
+      "agent_id": "699f09ee8330198bb4d9233e",
+      "cron": "*/15 * * * *",
+      "timezone": "UTC",
+      "is_active": false
+    }
+  }
+}

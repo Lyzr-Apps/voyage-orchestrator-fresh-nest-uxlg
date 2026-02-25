@@ -1,0 +1,87 @@
+{
+  "agent_name": "Lifecycle Orchestrator Manager",
+  "agent_id": "699f09d05629bdc046edf1bf",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "LifecycleOrchestratorResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "processing_id": { "type": "string" },
+          "timestamp": { "type": "string" },
+          "signals_summary": {
+            "type": "object",
+            "properties": {
+              "total_signals": { "type": "number" },
+              "sources": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            },
+            "required": ["total_signals", "sources"],
+            "additionalProperties": false
+          },
+          "inference_summary": {
+            "type": "object",
+            "properties": {
+              "total_processed": { "type": "number" },
+              "auto_approved": { "type": "number" },
+              "flagged_for_review": { "type": "number" },
+              "average_confidence": { "type": "number" }
+            },
+            "required": ["total_processed", "auto_approved", "flagged_for_review", "average_confidence"],
+            "additionalProperties": false
+          },
+          "updates_summary": {
+            "type": "object",
+            "properties": {
+              "total_updates": { "type": "number" },
+              "successful": { "type": "number" },
+              "failed": { "type": "number" }
+            },
+            "required": ["total_updates", "successful", "failed"],
+            "additionalProperties": false
+          },
+          "vessels_affected": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "vessel_id": { "type": "string" },
+                "vessel_name": { "type": "string" },
+                "stage_transition": { "type": "string" },
+                "confidence_score": { "type": "number" },
+                "tasks_updated": { "type": "number" },
+                "requires_review": { "type": "boolean" }
+              },
+              "required": ["vessel_id", "vessel_name", "stage_transition", "confidence_score", "tasks_updated", "requires_review"],
+              "additionalProperties": false
+            }
+          },
+          "exceptions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "vessel_id": { "type": "string" },
+                "vessel_name": { "type": "string" },
+                "exception_type": { "type": "string" },
+                "description": { "type": "string" },
+                "severity": { "type": "string" }
+              },
+              "required": ["vessel_id", "vessel_name", "exception_type", "description", "severity"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["processing_id", "timestamp", "signals_summary", "inference_summary", "updates_summary", "vessels_affected", "exceptions"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

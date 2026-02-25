@@ -1,0 +1,63 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Operational Signals",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "manager_agent",
+      "type": "Agent",
+      "label": "Lifecycle Orchestrator Manager",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "signal_agent",
+      "type": "Agent",
+      "label": "Signal Ingestion Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "stage_agent",
+      "type": "Agent",
+      "label": "Stage Inference Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "status_agent",
+      "type": "Agent",
+      "label": "Status Update Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "alert_agent",
+      "type": "Agent",
+      "label": "Alert & Escalation Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "exception_agent",
+      "type": "Agent",
+      "label": "Exception Resolution Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Processing Results",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "manager_agent" },
+    { "source": "manager_agent", "target": "signal_agent" },
+    { "source": "manager_agent", "target": "stage_agent" },
+    { "source": "manager_agent", "target": "status_agent" },
+    { "source": "manager_agent", "target": "output_node" },
+    { "source": "input_node", "target": "alert_agent" },
+    { "source": "input_node", "target": "exception_agent" },
+    { "source": "alert_agent", "target": "output_node" },
+    { "source": "exception_agent", "target": "output_node" }
+  ]
+}
